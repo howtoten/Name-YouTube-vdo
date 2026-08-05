@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สร้างชื่อคลิป + คำอธิบาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;800;900&family=Chonburi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a12;
+    --panel: #12121e;
+    --panel-edge: #221f33;
+    --neon-pink: #ff3ea5;
+    --neon-cyan: #3ef6ff;
+    --neon-gold: #ffd23e;
+    --text-dim: #8a86a3;
+    --text-bright: #f4f2fb;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0;
+    background: var(--bg);
+    color: var(--text-bright);
+    font-family: 'Kanit', sans-serif;
+    min-height: 100vh;
+  }
+  body{
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255,62,165,0.14), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 20%, rgba(62,246,255,0.12), transparent 60%);
+  }
+  header{ padding: 28px 24px 8px; text-align: center; }
+  header h1{
+    font-family: 'Chonburi', cursive;
+    font-size: clamp(24px, 5vw, 36px);
+    margin: 0;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-gold), var(--neon-cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 16px rgba(255,62,165,0.3));
+  }
+  header p{ color: var(--text-dim); margin: 6px 0 0; font-size: 14px; }
+  .layout{
+    max-width: 640px; margin: 20px auto 60px; padding: 0 20px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .panel{
+    background: var(--panel); border: 1px solid var(--panel-edge);
+    border-radius: 16px; padding: 20px;
+  }
+  .field{ margin-bottom: 16px; }
+  .field:last-child{ margin-bottom: 0; }
+  .field label{
+    display:block; font-size: 12px; letter-spacing: 0.06em; color: var(--text-dim);
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+  input[type=text]{
+    width: 100%; background: #0d0d17; border: 1px solid var(--panel-edge);
+    border-radius: 10px; color: var(--text-bright); font-family: 'Kanit', sans-serif;
+    font-size: 16px; padding: 12px;
+  }
+  select{
+    width: 100%; background: #0d0d17; border: 1px solid var(--panel-edge);
+    color: var(--text-bright); border-radius: 10px; padding: 12px; font-size: 15px;
+  }
+  input:focus, select:focus{ outline: 1.5px solid var(--neon-cyan); }
+  .gen-btn{
+    width: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), #ff6ec7);
+    color: #1a0714; border: none; font-family: 'Kanit', sans-serif;
+    font-weight: 800; font-size: 16px; padding: 15px; border-radius: 999px;
+    cursor: pointer; box-shadow: 0 0 20px rgba(255,62,165,0.4);
+  }
+  .gen-btn:active{ transform: scale(0.98); }
+  .reroll-btn{
+    background: #0d0d17; border: 1px solid var(--panel-edge); color: var(--neon-cyan);
+    font-family: 'Kanit', sans-serif; font-weight: 600; font-size: 13px;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .section-title{
+    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--neon-cyan); margin: 0 0 12px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .title-option{
+    background:#0d0d17; border:1px solid var(--panel-edge); border-radius:10px;
+    padding: 12px 14px; margin-bottom: 10px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .title-option:last-child{ margin-bottom:0; }
+  .title-text{ font-size: 14.5px; line-height:1.4; }
+  .copy-btn{
+    flex-shrink:0; background: rgba(62,246,255,0.1); border:1px solid var(--neon-cyan);
+    color: var(--neon-cyan); font-family:'Kanit',sans-serif; font-size:12px; font-weight:600;
+    padding: 7px 12px; border-radius: 999px; cursor:pointer; white-space:nowrap;
+  }
+  .copy-btn.copied{ background: var(--neon-cyan); color:#062226; }
+  textarea{
+    width:100%; min-height: 160px; background:#0d0d17; border:1px solid var(--panel-edge);
+    border-radius:10px; color:var(--text-bright); font-family:'Kanit',sans-serif;
+    font-size: 14.5px; padding: 14px; resize: vertical; line-height:1.6;
+  }
+  .hashtag-box{
+    background:#0d0d17; border:1px solid var(--panel-edge); border-radius:10px;
+    padding: 14px; font-size: 13.5px; line-height:1.9; color: var(--neon-gold);
+    word-break: break-word;
+  }
+  .empty-hint{ color: var(--text-dim); font-size: 13px; text-align:center; padding: 12px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ตั้งชื่อคลิป + คำอธิบาย</h1>
+  <p>ใส่แค่ชื่อเพลง เดี๋ยวสุ่มไตเติ้ล คำอธิบาย และแฮชแท็กให้</p>
+</header>
+
+<div class="layout">
+  <div class="panel">
+    <div class="field">
+      <label for="songName">ชื่อเพลง / ชื่อคลิป</label>
+      <input type="text" id="songName" placeholder="เช่น สาวจันทร์กั้งโกบ" value="">
+    </div>
+    <div class="field">
+      <label for="genreSelect">แนวเพลง</label>
+      <select id="genreSelect">
+        <option value="dance">แดนซ์ทั่วไป</option>
+        <option value="isan">ลูกทุ่ง/อีสานรีมิกซ์</option>
+        <option value="edm">EDM / เปิดคลับ</option>
+        <option value="vinahouse">Vinahouse</option>
+        <option value="chill">ฟังชิล / Lofi</option>
+      </select>
+    </div>
+    <div class="field">
+      <button class="gen-btn" id="genBtn">🎲 สุ่มไตเติ้ล + คำอธิบาย + แฮชแท็ก</button>
+    </div>
+  </div>
+
+  <div class="panel" id="titlesPanel" style="display:none;">
+    <div class="section-title">ชื่อคลิป (เลือกอันที่ชอบ)</div>
+    <div id="titlesList"></div>
+  </div>
+
+  <div class="panel" id="descPanel" style="display:none;">
+    <div class="section-title">
+      คำอธิบายคลิป
+      <button class="copy-btn" id="copyDescBtn">คัดลอก</button>
+    </div>
+    <textarea id="descText" readonly></textarea>
+  </div>
+
+  <div class="panel" id="tagsPanel" style="display:none;">
+    <div class="section-title">
+      แฮชแท็ก
+      <div style="display:flex; gap:8px;">
+        <button class="reroll-btn" id="rerollTagsBtn">🔄 สุ่มใหม่</button>
+        <button class="copy-btn" id="copyTagsBtn">คัดลอก</button>
+      </div>
+    </div>
+    <div class="hashtag-box" id="tagsText"></div>
+  </div>
+</div>
+
+<script>
+const genreData = {
+  dance: {
+    phrases: ['เพลงแดนซ์มันส์ๆ', 'ฟังเพลินตลอดคลิป', 'เบสแน่นจัดเต็ม', 'โคตรมันส์ฟังยาวๆ', 'ปล่อยพลังเต็มที่', 'แดนซ์ฟังเพลิน'],
+    tags: ['#เพลงแดนซ์', '#แดนซ์มันส์', '#เพลงแดนซ์มันส์', '#DanceRemix', '#เพลงเบสแน่น', '#เพลงมันส์', '#ฟังเพลง', '#เพลงฮิต']
+  },
+  isan: {
+    phrases: ['อีสานรีมิกซ์มันส์ๆ', 'แดนซ์ลูกทุ่งเบสแน่น', 'ม่วนซื่นโคตรมันส์', 'รีมิกซ์แดนซ์อีสาน', 'เบสหนักฟังมันส์', 'ลูกทุ่งแดนซ์ฟังเพลิน'],
+    tags: ['#ลูกทุ่งรีมิกซ์', '#อีสานรีมิกซ์', '#แดนซ์ลูกทุ่ง', '#ม่วนซื่น', '#เพลงอีสาน', '#หมอลำรีมิกซ์', '#เพลงลูกทุ่ง', '#โปงลางแดนซ์']
+  },
+  edm: {
+    phrases: ['EDM เบสแตกจัดเต็ม', 'เพลงเปิดคลับมันส์', 'ปาร์ตี้มันส์ทั้งคืน', 'เบสกระหน่ำสุดขีด', 'Club Mix เบสแน่น', 'มันส์เวอร์ระดับคลับ'],
+    tags: ['#EDM', '#ClubMix', '#DJRemix', '#PartyMusic', '#BassBoosted', '#เพลงเปิดคลับ', '#เพลงปาร์ตี้', '#NightClub']
+  },
+  vinahouse: {
+    phrases: ['Vinahouse เบสหนักมาก', 'จังหวะมันส์ตรงใจสายแดนซ์', 'เบสแน่นตึกกระเทือน', 'Vinahouse Remix สุดมันส์', 'มันส์ทั้งคลิปแบบไม่มีเบรก'],
+    tags: ['#Vinahouse', '#VinahouseRemix', '#เบสแน่น', '#เพลงเบสหนัก', '#DJThailand', '#NonstopRemix', '#เพลงเบสแตก']
+  },
+  chill: {
+    phrases: ['ฟังชิลๆคลายเครียด', 'เพลงชิลฟังสบายใจ', 'เพราะมากฟังเพลิน', 'ฟังก่อนนอนสบายๆ', 'จังหวะชิลฟังได้ทั้งวัน'],
+    tags: ['#เพลงชิล', '#Lofi', '#ฟังสบายใจ', '#เพลงฟังก่อนนอน', '#RelaxMusic', '#เพลงเพราะ', '#ฟังชิลๆ']
+  }
+};
+
+const commonTags = ['#เพลงใหม่', '#เพลงฮิต', '#เพลงติดหู', '#ฟังเพลง', '#เพลงไวรัล', '#TikTokSong', '#เพลงมันฮิต', '#DJRemix', '#RemixVersion', '#เพลงเบส', '#ฟังยาวๆ', '#เพลงมันส์ทั้งคลิป', '#คลับมิวสิค', '#ThaiRemix'];
+const emojis = ['🔥','🎧','💃','⚡','🎶','🔊'];
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function pickN(arr, n) {
+  const copy = [...arr];
+  const out = [];
+  n = Math.min(n, copy.length);
+  for (let i = 0; i < n; i++) {
+    const idx = Math.floor(Math.random() * copy.length);
+    out.push(copy.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
+function generateTitles(name, genre) {
+  const g = genreData[genre];
+  const templates = [
+    () => `${name} [Remix] ${pick(g.phrases)} ${pick(emojis)}`,
+    () => `${name} (DJ Remix) ${pick(g.phrases)} 2026`,
+    () => `${pick(g.phrases)} | ${name} Remix ${pick(emojis)}`,
+    () => `${name} Remix ${pick(emojis)} ${pick(g.phrases)} ${pick(emojis)}`,
+  ];
+  return templates.map(t => t());
+}
+
+function generateDescription(name, genre) {
+  const g = genreData[genre];
+  return `🎧 ${name} [Remix Version]
+
+เพลง${pick(g.phrases)} ฟังเพลินตลอดคลิป ${pick(emojis)}
+กดไลก์ กดแชร์ แล้วอย่าลืมกดติดตามช่องเพื่อไม่พลาดคลิปใหม่ๆ นะครับ/คะ 🙏
+
+🔔 กดกระดิ่งแจ้งเตือน จะได้ไม่พลาดเพลงมันส์ๆ ก่อนใคร
+💬 คอมเมนต์บอกเพลงที่อยากให้รีมิกซ์ได้เลย`;
+}
+
+function generateHashtags(genre) {
+  const g = genreData[genre];
+  const pool = [...g.tags, ...commonTags];
+  return pickN(pool, 15).join(' ');
+}
+
+const songNameInput = document.getElementById('songName');
+const genreSelect = document.getElementById('genreSelect');
+const genBtn = document.getElementById('genBtn');
+const titlesPanel = document.getElementById('titlesPanel');
+const titlesList = document.getElementById('titlesList');
+const descPanel = document.getElementById('descPanel');
+const descText = document.getElementById('descText');
+const tagsPanel = document.getElementById('tagsPanel');
+const tagsText = document.getElementById('tagsText');
+
+function renderTitles(name, genre) {
+  const titles = generateTitles(name, genre);
+  titlesList.innerHTML = '';
+  titles.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'title-option';
+    const span = document.createElement('div');
+    span.className = 'title-text';
+    span.textContent = t;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'คัดลอก';
+    btn.addEventListener('click', () => copyText(t, btn));
+    row.appendChild(span);
+    row.appendChild(btn);
+    titlesList.appendChild(row);
+  });
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.textContent;
+    btn.textContent = 'คัดลอกแล้ว ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1400);
+  }).catch(() => {
+    btn.textContent = 'คัดลอกไม่ได้';
+    setTimeout(() => { btn.textContent = 'คัดลอก'; }, 1400);
+  });
+}
+
+genBtn.addEventListener('click', () => {
+  const name = songNameInput.value.trim() || 'เพลงรีมิกซ์';
+  const genre = genreSelect.value;
+
+  renderTitles(name, genre);
+  descText.value = generateDescription(name, genre);
+  tagsText.textContent = generateHashtags(genre);
+
+  titlesPanel.style.display = 'block';
+  descPanel.style.display = 'block';
+  tagsPanel.style.display = 'block';
+});
+
+document.getElementById('copyDescBtn').addEventListener('click', function() {
+  copyText(descText.value, this);
+});
+
+document.getElementById('copyTagsBtn').addEventListener('click', function() {
+  copyText(tagsText.textContent, this);
+});
+
+document.getElementById('rerollTagsBtn').addEventListener('click', () => {
+  const genre = genreSelect.value;
+  tagsText.textContent = generateHashtags(genre);
+});
+</script>
+
+</body>
+</html>
